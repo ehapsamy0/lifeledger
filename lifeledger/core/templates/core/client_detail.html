@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ client.name }}{% endblock title %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">{{ client.name }}</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'clients:list' %}">{% translate "Back to clients" %}</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h6">{% translate "Client details" %}</h2>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">{% translate "Type" %}</dt>
+            <dd class="col-sm-8">{{ client.get_type_display }}</dd>
+
+            <dt class="col-sm-4">{% translate "Status" %}</dt>
+            <dd class="col-sm-8">{{ client.get_status_display }}</dd>
+
+            <dt class="col-sm-4">{% translate "Total collected" %}</dt>
+            <dd class="col-sm-8">{{ client.total_collected|floatformat:2 }}</dd>
+
+            <dt class="col-sm-4">{% translate "Email" %}</dt>
+            <dd class="col-sm-8">{{ client.email|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Phone" %}</dt>
+            <dd class="col-sm-8">{{ client.phone|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Mobile" %}</dt>
+            <dd class="col-sm-8">{{ client.mobile|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Address" %}</dt>
+            <dd class="col-sm-8">{{ client.address|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Card number" %}</dt>
+            <dd class="col-sm-8">{{ client.card_number|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Feddans" %}</dt>
+            <dd class="col-sm-8">{{ client.feddans|default:"-" }}</dd>
+
+            <dt class="col-sm-4">{% translate "Notes" %}</dt>
+            <dd class="col-sm-8">{{ client.notes|default:"-" }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6 mb-2">{% translate "Plans" %}</h2>
+          <p class="text-muted mb-0">{% translate "Coming soon" %}</p>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6 mb-2">{% translate "Invoices" %}</h2>
+          <p class="text-muted mb-0">{% translate "Coming soon" %}</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h6 mb-2">{% translate "Transactions" %}</h2>
+          <p class="text-muted mb-0">{% translate "Coming soon" %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

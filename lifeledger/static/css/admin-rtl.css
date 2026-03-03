@@ -1,0 +1,82 @@
+body.rtl .unfold-admin,
+html[dir="rtl"] .unfold-admin,
+html[lang^="ar"] .unfold-admin {
+  direction: rtl;
+}
+
+body.rtl .unfold-admin table,
+html[dir="rtl"] .unfold-admin table,
+html[lang^="ar"] .unfold-admin table {
+  direction: rtl;
+}
+
+body.rtl .unfold-admin th,
+body.rtl .unfold-admin td,
+body.rtl .unfold-admin tbody td,
+body.rtl .unfold-admin tbody th,
+html[dir="rtl"] .unfold-admin th,
+html[dir="rtl"] .unfold-admin td,
+html[dir="rtl"] .unfold-admin tbody td,
+html[dir="rtl"] .unfold-admin tbody th,
+html[lang^="ar"] .unfold-admin th,
+html[lang^="ar"] .unfold-admin td,
+html[lang^="ar"] .unfold-admin tbody td,
+html[lang^="ar"] .unfold-admin tbody th {
+  text-align: right !important;
+  direction: rtl;
+}
+
+body.rtl .unfold-admin td *,
+html[dir="rtl"] .unfold-admin td *,
+html[lang^="ar"] .unfold-admin td * {
+  text-align: right !important;
+}
+
+body.rtl #result_list,
+html[dir="rtl"] #result_list,
+html[lang^="ar"] #result_list {
+  direction: rtl;
+}
+
+body.rtl #result_list th,
+body.rtl #result_list td,
+html[dir="rtl"] #result_list th,
+html[dir="rtl"] #result_list td,
+html[lang^="ar"] #result_list th,
+html[lang^="ar"] #result_list td {
+  text-align: right !important;
+}
+
+body.rtl .text-left,
+html[dir="rtl"] .text-left,
+html[lang^="ar"] .text-left {
+  text-align: right !important;
+}
+
+body.rtl .unfold-admin th a,
+html[dir="rtl"] .unfold-admin th a,
+html[lang^="ar"] .unfold-admin th a {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+body.rtl .unfold-admin .text-left,
+html[dir="rtl"] .unfold-admin .text-left,
+html[lang^="ar"] .unfold-admin .text-left {
+  text-align: right !important;
+}
+
+body.rtl .unfold-admin .justify-start,
+html[dir="rtl"] .unfold-admin .justify-start,
+html[lang^="ar"] .unfold-admin .justify-start {
+  justify-content: flex-end !important;
+}
+
+body.rtl .unfold-admin .items-start,
+html[dir="rtl"] .unfold-admin .items-start,
+html[lang^="ar"] .unfold-admin .items-start {
+  align-items: flex-end !important;
+}

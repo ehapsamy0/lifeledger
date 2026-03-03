@@ -1,0 +1,82 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static admin_list finance_dashboard %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="{% static 'js/admin-dashboard.js' %}"></script>
+{% endblock extrahead %}
+
+{% block content %}
+  {% admin_dashboard_data as dashboard %}
+  {{ dashboard|json_script:"admin-dashboard-data" }}
+
+  <div class="dashboard-shell">
+    <section>
+      <h2 class="dashboard-section-title">{% translate "Monthly summary" %}</h2>
+      <div class="dashboard-metric-grid">
+        <article class="dashboard-card dashboard-card--income">
+          <p class="dashboard-label">{% translate "Monthly income" %}</p>
+          <p class="dashboard-value">{{ dashboard.month.income|floatformat:2 }} <small>EGP</small></p>
+        </article>
+        <article class="dashboard-card dashboard-card--expense">
+          <p class="dashboard-label">{% translate "Monthly expense" %}</p>
+          <p class="dashboard-value">{{ dashboard.month.expense|floatformat:2 }} <small>EGP</small></p>
+        </article>
+        <article class="dashboard-card dashboard-card--net">
+          <p class="dashboard-label">{% translate "Monthly net" %}</p>
+          <p class="dashboard-value">{{ dashboard.month.net|floatformat:2 }} <small>EGP</small></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="dashboard-section-title">{% translate "Yearly summary" %}</h2>
+      <div class="dashboard-metric-grid">
+        <article class="dashboard-card dashboard-card--income">
+          <p class="dashboard-label">{% translate "Yearly income" %}</p>
+          <p class="dashboard-value">{{ dashboard.year.income|floatformat:2 }} <small>EGP</small></p>
+        </article>
+        <article class="dashboard-card dashboard-card--expense">
+          <p class="dashboard-label">{% translate "Yearly expense" %}</p>
+          <p class="dashboard-value">{{ dashboard.year.expense|floatformat:2 }} <small>EGP</small></p>
+        </article>
+        <article class="dashboard-card dashboard-card--net">
+          <p class="dashboard-label">{% translate "Yearly net" %}</p>
+          <p class="dashboard-value">{{ dashboard.year.net|floatformat:2 }} <small>EGP</small></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-chart-grid">
+      <article class="dashboard-chart-card">
+        <h3 class="dashboard-chart-title">{% translate "Cashflow (Last 12 months)" %}</h3>
+        <div class="dashboard-chart"><canvas id="cashflowChart"></canvas></div>
+      </article>
+      <article class="dashboard-chart-card">
+        <h3 class="dashboard-chart-title">{% translate "Income by category" %}</h3>
+        <div class="dashboard-chart"><canvas id="incomeByCategoryChart"></canvas></div>
+      </article>
+      <article class="dashboard-chart-card">
+        <h3 class="dashboard-chart-title">{% translate "Expense by category" %}</h3>
+        <div class="dashboard-chart"><canvas id="expenseByCategoryChart"></canvas></div>
+      </article>
+    </section>
+
+    <section>
+      {% include "admin/app_list.html" with app_list=app_list %}
+    </section>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (window.initAdminDashboardCharts) {
+        window.initAdminDashboardCharts({
+          incomeLabel: "{{ _('Income')|escapejs }}",
+          expenseLabel: "{{ _('Expense')|escapejs }}"
+        });
+      }
+    });
+  </script>
+{% endblock content %}

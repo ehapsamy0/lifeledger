@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Clients" %}{% endblock title %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">{% translate "Clients" %}</h1>
+  </div>
+
+  {% if clients %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Name" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+            <th scope="col">{% translate "Email" %}</th>
+            <th scope="col">{% translate "Phone" %}</th>
+            <th scope="col">{% translate "Mobile" %}</th>
+            <th scope="col">{% translate "Total collected" %}</th>
+            <th scope="col">{% translate "Created" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for client in clients %}
+            <tr>
+              <td>
+                <a href="{% url 'clients:detail' client.pk %}">{{ client.name }}</a>
+              </td>
+              <td>{{ client.get_status_display }}</td>
+              <td>{{ client.email|default:"-" }}</td>
+              <td>{{ client.phone|default:"-" }}</td>
+              <td>{{ client.mobile|default:"-" }}</td>
+              <td>{{ client.total_collected|floatformat:2 }}</td>
+              <td>{{ client.created_at|date:"Y-m-d" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">{% translate "No clients yet." %}</p>
+  {% endif %}
+{% endblock content %}

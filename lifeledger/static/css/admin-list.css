@@ -1,0 +1,152 @@
+/* ──────────────────────────────────────────────────────────────
+   admin-list.css  –  Enhanced desktop list-page styling
+   Works with Django Unfold theme. Dark-mode aware.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --list-hover-bg: rgba(59, 130, 246, 0.04);
+  --list-stripe-bg: rgba(241, 245, 249, 0.5);
+  --list-border: #e2e8f0;
+  --list-header-bg: #f8fafc;
+  --list-header-text: #334155;
+  --list-text: #1e293b;
+  --list-muted: #64748b;
+  --list-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --list-radius: 0.75rem;
+  --list-income: #16a34a;
+  --list-expense: #dc2626;
+  --list-positive: #16a34a;
+  --list-negative: #dc2626;
+}
+
+html.dark,
+body.dark,
+[data-theme="dark"] {
+  --list-hover-bg: rgba(96, 165, 250, 0.06);
+  --list-stripe-bg: rgba(30, 41, 59, 0.5);
+  --list-border: #334155;
+  --list-header-bg: #1e293b;
+  --list-header-text: #cbd5e1;
+  --list-text: #e2e8f0;
+  --list-muted: #94a3b8;
+  --list-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --list-income: #4ade80;
+  --list-expense: #f87171;
+  --list-positive: #4ade80;
+  --list-negative: #f87171;
+}
+
+/* ── Table wrapper ──────────────────────────────────────────── */
+.unfold-admin .results {
+  border-radius: var(--list-radius);
+  overflow: hidden;
+}
+
+/* ── Header row ─────────────────────────────────────────────── */
+.unfold-admin #result_list thead th {
+  background: var(--list-header-bg) !important;
+  color: var(--list-header-text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--list-border);
+  white-space: nowrap;
+}
+
+/* ── Body rows ──────────────────────────────────────────────── */
+.unfold-admin #result_list tbody tr {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.unfold-admin #result_list tbody tr:hover {
+  background-color: var(--list-hover-bg) !important;
+  box-shadow: var(--list-shadow);
+}
+
+.unfold-admin #result_list tbody td {
+  padding: 0.7rem 1rem;
+  color: var(--list-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--list-border);
+  vertical-align: middle;
+}
+
+/* ── Numeric / currency columns ─────────────────────────────── */
+.unfold-admin #result_list td.field-show_amount,
+.unfold-admin #result_list td.field-show_principal,
+.unfold-admin #result_list td.field-show_total_paid,
+.unfold-admin #result_list td.field-show_remaining,
+.unfold-admin #result_list td.field-show_total_collected,
+.unfold-admin #result_list td.field-show_total_cost,
+.unfold-admin #result_list td.field-show_total_revenue,
+.unfold-admin #result_list td.field-show_net_profit,
+.unfold-admin #result_list td.field-amount,
+.unfold-admin #result_list td.field-principal_amount,
+.unfold-admin #result_list td.field-total_paid,
+.unfold-admin #result_list td.field-remaining_amount,
+.unfold-admin #result_list td.field-total_collected,
+.unfold-admin #result_list td.field-total_cost,
+.unfold-admin #result_list td.field-total_revenue,
+.unfold-admin #result_list td.field-net_profit,
+.unfold-admin #result_list td.field-area_feddans {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
+}
+
+/* ── Date columns ───────────────────────────────────────────── */
+.unfold-admin #result_list td.field-occurred_at,
+.unfold-admin #result_list td.field-issued_at,
+.unfold-admin #result_list td.field-due_date,
+.unfold-admin #result_list td.field-paid_at,
+.unfold-admin #result_list td.field-start_date,
+.unfold-admin #result_list td.field-end_date,
+.unfold-admin #result_list td.field-created_at {
+  color: var(--list-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ── Links in table ─────────────────────────────────────────── */
+.unfold-admin #result_list tbody td a {
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.unfold-admin #result_list tbody td a:hover {
+  opacity: 0.75;
+}
+
+/* ── Striped rows (subtle) ──────────────────────────────────── */
+.unfold-admin #result_list tbody tr:nth-child(even) {
+  background-color: var(--list-stripe-bg);
+}
+
+/* ── Empty list message ─────────────────────────────────────── */
+.unfold-admin .results .paginator {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--list-muted);
+  border-top: 1px solid var(--list-border);
+}
+
+/* ── Action checkbox column ─────────────────────────────────── */
+.unfold-admin #result_list td.action-checkbox,
+.unfold-admin #result_list th.action-checkbox-column {
+  width: 2.5rem;
+  text-align: center;
+}
+
+/* ── Responsive table scroll indicator ──────────────────────── */
+@media (min-width: 1025px) {
+  .unfold-admin .results {
+    box-shadow: var(--list-shadow);
+    border: 1px solid var(--list-border);
+    border-radius: var(--list-radius);
+  }
+}
