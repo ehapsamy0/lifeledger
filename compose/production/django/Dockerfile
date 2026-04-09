@@ -31,7 +31,7 @@ RUN python -m ensurepip --upgrade \
 COPY . ${APP_HOME}
 
 # Python 'run' stage
-FROM python:3.13-slim-bookworm AS python-run-stage
+FROM python:3.13.13-slim-bookworm AS python-run-stage
 
 ARG APP_HOME=/app
 
